@@ -66,3 +66,70 @@ if (data.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
   address.hidden = false;
 }
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Sistema de reseñas de docencia (almacenamiento local del navegador).
+(() => {
+  const form = document.getElementById("review-form");
+  if (!form) return;
+  const comment = document.getElementById("review-comment");
+  const count = document.getElementById("word-count");
+  const status = document.getElementById("review-status");
+  const list = document.getElementById("reviews-list");
+  const storageKey = "julen-docencia-reviews";
+  const words = value => value.trim() ? value.trim().split(/\\s+/).length : 0;
+  function updateCount() {
+    const n = words(comment.value);
+    count.textContent = `${n} / 400 palabras`;
+    count.classList.toggle("over-limit", n > 400);
+  }
+  function render() {
+    let reviews = [];
+    try { reviews = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+    list.replaceChildren();
+    if (!reviews.length) {
+      const empty = document.createElement("p");
+      empty.className = "review-empty";
+      empty.textContent = "Todavía no hay reseñas.";
+      list.append(empty);
+      return;
+    }
+    reviews.slice().reverse().forEach(review => {
+      const card = document.createElement("article");
+      card.className = "review-card";
+      const stars = document.createElement("div");
+      stars.className = "review-stars";
+      stars.textContent = "★".repeat(review.rating) + "☆".repeat(5-review.rating);
+      stars.setAttribute("aria-label", `${review.rating} de 5 estrellas`);
+      const text = document.createElement("p");
+      text.textContent = review.comment;
+      const date = document.createElement("small");
+      date.textContent = review.date;
+      card.append(stars, text, date);
+      list.append(card);
+    });
+  }
+  comment.addEventListener("input", updateCount);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const n = words(comment.value);
+    if (n > 400) {
+      status.textContent = "El comentario supera el límite de 400 palabras.";
+      return;
+    }
+    const rating = Number(form.querySelector('input[name="rating"]:checked')?.value);
+    if (!rating || !comment.value.trim()) {
+      status.textContent = "Selecciona una puntuación y escribe tu comentario.";
+      return;
+    }
+    let reviews = [];
+    try { reviews = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+    reviews.push({ rating, comment: comment.value.trim(), date: new Date().toLocaleDateString("es-ES") });
+    localStorage.setItem(storageKey, JSON.stringify(reviews));
+    form.reset();
+    updateCount();
+    status.textContent = "¡Gracias! Tu reseña se ha guardado en este navegador.";
+    render();
+  });
+  updateCount();
+  render();
+})();

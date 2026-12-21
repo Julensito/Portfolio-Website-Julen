@@ -52,7 +52,7 @@
         <article class="specialty"><span class="specialty-number">01 / 3D</span><h3>Arte 3D</h3><p>Modelado, texturizado, iluminación y creación de entornos y recursos visuales.</p><div class="tags"><span>Modelado</span><span>Texturas PBR</span><span>Iluminación</span></div></article>
         <article class="specialty"><span class="specialty-number">02 / PLAY</span><h3>Videojuegos</h3><p>Diseño de niveles, prototipos y desarrollo de experiencias interactivas en Unity.</p><div class="tags"><span>Level design</span><span>Unity</span><span>C#</span></div></article>
         <article class="specialty"><span class="specialty-number">03 / DIGITAL</span><h3>Diseño digital</h3><p>Diseño web, piezas gráficas y contenido audiovisual para comunicación y marketing.</p><div class="tags"><span>Web</span><span>Marketing</span><span>Vídeo</span></div></article>
-        <article class="specialty"><span class="specialty-number">04 / LEARN</span><h3>Docencia creativa</h3><p>Formación en creación de videojuegos, Unity y procesos de producción de arte 3D.</p><div class="tags"><span>Formación</span><span>Unity 2D / 3D</span></div></article>
+        <article class="specialty"><span class="specialty-number">04 / LEARN</span><h3>Docencia creativa</h3><p>Formación en creación de videojuegos, Unity y procesos de producción de arte 3D.</p><div class="tags"><span>Formación</span><span>Unity 2D / 3D</span></div><a class="button primary review-open" href="#reseñas">Dejar una reseña</a></article>
       </div>
     </section>
     <section class="tool-section" id="herramientas" aria-labelledby="tools-title">
@@ -76,8 +76,29 @@
       <div class="contact-copy"><p class="eyebrow">03 / CONTACTO</p><h2 id="contact-title">Una buena idea<br>empieza hablando<span>.</span></h2><p>¿Buscas un perfil creativo para tu equipo o quieres proponerme una colaboración? Me encantará conocer tu proyecto.</p></div>
       <div class="contact-card"><div class="avatar" aria-hidden="true">JV</div><h3>Julen Vallecillos</h3><p>Arte 3D · Videojuegos · Diseño digital</p><div class="contact-divider"></div><a id="contact-primary" class="button primary" href="https://www.linkedin.com/in/julen-fern%C3%A1ndez-vallecillos-a63968366/" target="_blank" rel="noopener noreferrer">Contactar por LinkedIn</a><p id="contact-address" class="contact-address" hidden></p><div class="social-links"><a href="https://www.linkedin.com/in/julen-fern%C3%A1ndez-vallecillos-a63968366/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.artstation.com/ju__len" target="_blank" rel="noopener noreferrer">ArtStation</a><a href="https://www.instagram.com/jvallecillos_/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div>
     </section>
+    <section class="wrap section review-section" id="reseñas" aria-labelledby="reviews-title">
+      <div class="section-heading"><div><p class="eyebrow">05 / EXPERIENCIA DOCENTE</p><h2 id="reviews-title">Valora mi enseñanza.</h2></div><p>Si has sido alumno, puedes compartir<br>tu experiencia con una puntuación y comentario.</p></div>
+      <div class="review-layout">
+        <form id="review-form" class="review-form">
+          <label for="review-rating">Puntuación</label>
+          <div class="star-picker" role="radiogroup" aria-label="Puntuación de 1 a 5 estrellas">
+            <input type="radio" name="rating" id="star1" value="1" required><label for="star1" title="1 estrella">★</label>
+            <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="2 estrellas">★</label>
+            <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 estrellas">★</label>
+            <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 estrellas">★</label>
+            <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="5 estrellas">★</label>
+          </div>
+          <label for="review-comment">Comentario personal <span>(máximo 400 palabras)</span></label>
+          <textarea id="review-comment" maxlength="3000" rows="5" placeholder="Cuéntame qué te ha parecido mi forma de enseñar…" required></textarea>
+          <p id="word-count" class="word-count">0 / 400 palabras</p>
+          <button class="button primary" type="submit">Publicar reseña</button>
+          <p id="review-status" class="review-status" role="status"></p>
+        </form>
+        <div class="reviews-panel"><h3>Reseñas de alumnos</h3><p class="review-note">Las reseñas guardadas en esta versión se muestran únicamente en este navegador.</p><div id="reviews-list"></div></div>
+      </div>
+    </section>
     <section class="wrap section network-section" id="red" aria-labelledby="network-title">
-      <div class="section-heading"><div><p class="eyebrow">04 / MI RED</p><h2 id="network-title">Personas con talento.</h2></div><p>Conoce a los profesionales<br>de mi entorno creativo.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">06 / MI RED</p><h2 id="network-title">Personas con talento.</h2></div><p>Conoce a los profesionales<br>de mi entorno creativo.</p></div>
       <div id="network-grid" class="network-grid"></div>
     </section>
   </main>
