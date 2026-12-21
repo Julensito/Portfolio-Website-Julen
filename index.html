@@ -79,7 +79,12 @@
     <section class="wrap section review-section" id="reseñas" aria-labelledby="reviews-title">
       <div class="section-heading"><div><p class="eyebrow">05 / EXPERIENCIA DOCENTE</p><h2 id="reviews-title">Valora mi enseñanza.</h2></div><p>Si has sido alumno, puedes compartir<br>tu experiencia con una puntuación y comentario.</p></div>
       <div class="review-layout">
-        <form id="review-form" class="review-form">
+        <div id="review-invite-message" class="review-note">El formulario de reseñas está disponible mediante invitación privada para alumnos.</div>
+        <form id="review-form" class="review-form" hidden>
+          <label for="review-name">Tu nombre</label>
+          <input id="review-name" name="name" maxlength="80" autocomplete="name" required>
+          <label for="review-course">Curso realizado</label>
+          <input id="review-course" name="course" maxlength="120" required>
           <label for="review-rating">Puntuación</label>
           <div class="star-picker" role="radiogroup" aria-label="Puntuación de 1 a 5 estrellas">
             <input type="radio" name="rating" id="star1" value="1" required><label for="star1" title="1 estrella">★</label>
@@ -94,7 +99,7 @@
           <button class="button primary" type="submit">Publicar reseña</button>
           <p id="review-status" class="review-status" role="status"></p>
         </form>
-        <div class="reviews-panel"><h3>Reseñas de alumnos</h3><p class="review-note">Las reseñas guardadas en esta versión se muestran únicamente en este navegador.</p><div id="reviews-list"></div></div>
+        <div class="reviews-panel"><h3>Reseñas de alumnos</h3><p class="review-note">Las reseñas aprobadas se muestran públicamente. Las nuevas aportaciones quedan pendientes de revisión.</p><div id="reviews-list"></div></div>
       </div>
     </section>
     <section class="wrap section network-section" id="red" aria-labelledby="network-title">

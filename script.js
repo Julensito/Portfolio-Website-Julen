@@ -67,35 +67,43 @@ if (data.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
 }
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Sistema de reseñas de docencia (almacenamiento local del navegador).
+// Reseñas compartidas mediante API de Vercel y almacenamiento en GitHub.
 (() => {
   const form = document.getElementById("review-form");
   if (!form) return;
+  const params = new URLSearchParams(location.search);
+  const invite = params.get("invitar") || "";
+  const inviteMessage = document.getElementById("review-invite-message");
   const comment = document.getElementById("review-comment");
   const count = document.getElementById("word-count");
   const status = document.getElementById("review-status");
   const list = document.getElementById("reviews-list");
-  const storageKey = "julen-docencia-reviews";
-  const words = value => value.trim() ? value.trim().split(/\\s+/).length : 0;
+  if (invite) {
+    form.hidden = false;
+    inviteMessage.hidden = true;
+  }
+  const words = value => value.trim() ? value.trim().split(/\s+/).length : 0;
   function updateCount() {
     const n = words(comment.value);
     count.textContent = `${n} / 400 palabras`;
     count.classList.toggle("over-limit", n > 400);
   }
-  function render() {
-    let reviews = [];
-    try { reviews = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+  function render(reviews) {
     list.replaceChildren();
     if (!reviews.length) {
       const empty = document.createElement("p");
       empty.className = "review-empty";
-      empty.textContent = "Todavía no hay reseñas.";
+      empty.textContent = "Todavía no hay reseñas publicadas.";
       list.append(empty);
       return;
     }
     reviews.slice().reverse().forEach(review => {
       const card = document.createElement("article");
       card.className = "review-card";
+      const heading = document.createElement("h4");
+      heading.textContent = review.name;
+      const course = document.createElement("small");
+      course.textContent = review.course;
       const stars = document.createElement("div");
       stars.className = "review-stars";
       stars.textContent = "★".repeat(review.rating) + "☆".repeat(5-review.rating);
@@ -103,13 +111,22 @@ document.getElementById("year").textContent = new Date().getFullYear();
       const text = document.createElement("p");
       text.textContent = review.comment;
       const date = document.createElement("small");
-      date.textContent = review.date;
-      card.append(stars, text, date);
+      date.textContent = new Date(review.date).toLocaleDateString("es-ES");
+      card.append(heading, course, stars, text, date);
       list.append(card);
     });
   }
+  async function loadReviews() {
+    try {
+      const response = await fetch("/api/reviews");
+      if (!response.ok) throw new Error("No se pudieron cargar las reseñas.");
+      render(await response.json());
+    } catch {
+      list.textContent = "No se han podido cargar las reseñas en este momento.";
+    }
+  }
   comment.addEventListener("input", updateCount);
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
     const n = words(comment.value);
     if (n > 400) {
@@ -117,19 +134,32 @@ document.getElementById("year").textContent = new Date().getFullYear();
       return;
     }
     const rating = Number(form.querySelector('input[name="rating"]:checked')?.value);
-    if (!rating || !comment.value.trim()) {
-      status.textContent = "Selecciona una puntuación y escribe tu comentario.";
+    const name = document.getElementById("review-name").value.trim();
+    const course = document.getElementById("review-course").value.trim();
+    if (!rating || !comment.value.trim() || !name || !course || !invite) {
+      status.textContent = "Completa todos los campos y utiliza el enlace de invitación.";
       return;
     }
-    let reviews = [];
-    try { reviews = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
-    reviews.push({ rating, comment: comment.value.trim(), date: new Date().toLocaleDateString("es-ES") });
-    localStorage.setItem(storageKey, JSON.stringify(reviews));
-    form.reset();
-    updateCount();
-    status.textContent = "¡Gracias! Tu reseña se ha guardado en este navegador.";
-    render();
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    status.textContent = "Enviando reseña…";
+    try {
+      const response = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ invite, name, course, rating, comment: comment.value.trim() })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "No se pudo enviar.");
+      form.reset();
+      updateCount();
+      status.textContent = result.message;
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
   });
   updateCount();
-  render();
+  loadReviews();
 })();

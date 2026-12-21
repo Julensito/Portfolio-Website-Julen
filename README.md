@@ -51,3 +51,40 @@ Navegación por teclado, foco visible, enlace para saltar al contenido, filtros 
 Fondo azul noche con estrellas en movimiento suave, brillo gradual y estrellas fugaces ocasionales. La animación se pausa al ocultar la pestaña y se desactiva si el visitante prefiere movimiento reducido. Las estrellas son decorativas y no bloquean enlaces ni controles.
 
 
+
+
+## Reseñas privadas (Vercel + GitHub)
+
+Esta versión sustituye el almacenamiento local del navegador por una API de Vercel. Las reseñas se guardan en `data/reviews.json` dentro del repositorio de GitHub. Solo las reseñas con `status: "approved"` se muestran en el portfolio; las nuevas llegan como `pending`.
+
+### Configuración necesaria en Vercel
+
+En **Project > Settings > Environment Variables**, añade estas variables para Production (y Preview si también vas a probar allí):
+
+- `GITHUB_TOKEN`: token de GitHub con acceso únicamente al repositorio y permiso **Contents: Read and write**.
+- `GITHUB_OWNER`: usuario u organización propietaria del repositorio.
+- `GITHUB_REPO`: nombre exacto del repositorio.
+- `REVIEW_INVITE_TOKEN`: el secreto que usarás en el enlace privado. Genera uno largo y aleatorio y guarda exactamente el mismo valor en esta variable.
+
+Después de guardar las variables, haz un nuevo Redeploy.
+
+### Enlace privado
+
+El enlace tendrá este formato:
+
+`https://www.julenvallecillos.com/?invitar=TU_SECRETO`
+
+Sustituye `TU_SECRETO` por el mismo valor configurado en `REVIEW_INVITE_TOKEN`. Comparte ese enlace solo con tus alumnos. El enlace es permanente mientras no cambies el secreto.
+
+### Aprobar reseñas
+
+1. Abre el repositorio en GitHub y entra en `data/reviews.json`.
+2. Pulsa el lápiz para editarlo.
+3. Busca la reseña recibida y cambia `"status": "pending"` por `"status": "approved"`.
+4. Guarda el cambio con **Commit changes**. Vercel actualizará la web y la reseña aparecerá públicamente.
+
+Para rechazar una reseña, elimínala del archivo o déjala como `pending`. No publiques el correo de los alumnos: este formulario no solicita correo.
+
+### Importante
+
+El enlace privado es una barrera de acceso compartida, no una verificación de identidad. Cualquiera que reciba o reenvíe el enlace podría enviar una reseña. La etiqueta de alumno invitado no debe interpretarse como una comprobación independiente de que esa persona asistió al curso. La aprobación manual permite revisar el contenido, pero tampoco prueba por sí sola la identidad.

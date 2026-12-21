@@ -65,3 +65,6 @@ body{background:radial-gradient(ellipse at 85% 5%,#18305b66,transparent 40%),rad
 .review-card p{overflow-wrap:anywhere}
 .review-card small{display:block;color:var(--muted);font-size:12px;margin-top:10px}
 @media(max-width:700px){.review-layout{grid-template-columns:1fr}.review-form,.reviews-panel{padding:22px}}
+
+/* Respeta el atributo hidden del formulario privado. */
+[hidden] { display: none !important; }
